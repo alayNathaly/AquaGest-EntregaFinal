@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Distribución de Agua</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h2 class="text-primary">
+        Distribución de Agua
+    </h2>
+
+    <p class="text-secondary">
+        Gestión de horarios de distribución por sector
+    </p>
+
+    <div class="d-flex justify-content-end mb-3">
+
+        <form th:if="${!sistemaSuspendido}"
+              action="/distribucion/suspender"
+              method="post">
+
+            <button class="btn btn-danger">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                Suspensión de Emergencia
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div th:if="${sistemaSuspendido}"
+         class="alert alert-danger">
+
+        🚨 Sistema suspendido por emergencia.
+        Todos los turnos están detenidos.
+
+        <form action="/distribucion/reactivar"
+              method="post"
+              class="mt-2">
+
+            <button class="btn btn-success">
+
+                Reactivar Sistema
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div th:unless="${sistemaSuspendido}"
+         class="alert alert-success">
+
+        ✅ Sistema operativo normalmente.
+
+    </div>
+
+    <div class="card border-info shadow-sm mb-4">
+
+        <div class="card-body text-center">
+
+            <h5>
+                <i class="bi bi-droplet-fill"></i>
+                Nivel Actual del Tanque
+            </h5>
+
+            <h1 class="text-primary"
+                th:text="${nivelTanque} + '%'">
+            </h1>
+
+        </div>
+
+    </div>
+
+    <!-- RESUMEN -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card border-warning shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h6>Programadas</h6>
+
+                    <h1 class="text-warning"
+                        th:text="${programadas}">
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-primary shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h6>Activas</h6>
+
+                    <h1 class="text-primary"
+                        th:text="${activas}">
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-success shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h6>Finalizadas</h6>
+
+                    <h1 class="text-success"
+                        th:text="${finalizadas}">
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REGISTRAR -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h4>
+                Programar Distribución
+            </h4>
+
+            <form action="/distribucion/guardar"
+                  method="post">
+
+                <div class="row">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Sector
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               name="sector"
+                               placeholder="Ej: Sector A, Colonia Las Flores"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Hora Inicio
+                        </label>
+
+                        <input type="time"
+                               class="form-control"
+                               name="horaInicio"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Hora Fin
+                        </label>
+
+                        <input type="time"
+                               class="form-control"
+                               name="horaFin"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-plus-circle"></i>
+
+                    Programar
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- PROGRAMADAS -->
+
+    <h4 class="text-warning">
+        Distribuciones Programadas
+    </h4>
+
+    <div th:each="d : ${distribuciones}"
+         th:if="${d.estado == 'PROGRAMADA'}"
+         class="card border-warning shadow-sm mb-3">
+
+        <div class="card-body">
+
+            <h5>
+                Sector:
+                <span th:text="${d.sector}"></span>
+            </h5>
+
+            <p>
+                Inicio:
+                <span th:text="${d.horaInicio}"></span>
+            </p>
+
+            <p>
+                Fin:
+                <span th:text="${d.horaFin}"></span>
+            </p>
+
+            <form th:action="@{/distribucion/estado/{id}(id=${d.id})}"
+                  method="post">
+
+                <input type="hidden"
+                       name="estado"
+                       value="ACTIVA">
+
+                <button class="btn btn-primary">
+
+                    Iniciar Distribución
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- ACTIVAS -->
+
+    <h4 class="text-primary mt-4">
+        Distribuciones Activas
+    </h4>
+
+    <div th:each="d : ${distribuciones}"
+         th:if="${d.estado == 'ACTIVA'}"
+         class="card border-primary shadow-sm mb-3">
+
+        <div class="card-body">
+
+            <h5>
+                Sector:
+                <span th:text="${d.sector}"></span>
+            </h5>
+
+            <p>
+                Inicio:
+                <span th:text="${d.horaInicio}"></span>
+            </p>
+
+            <p>
+                Fin:
+                <span th:text="${d.horaFin}"></span>
+            </p>
+
+            <form th:action="@{/distribucion/estado/{id}(id=${d.id})}"
+                  method="post">
+
+                <input type="hidden"
+                       name="estado"
+                       value="FINALIZADA">
+
+                <button class="btn btn-success">
+
+                    Finalizar
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- FINALIZADAS -->
+
+    <h4 class="text-success mt-4">
+        Distribuciones Finalizadas
+    </h4>
+
+    <div th:each="d : ${distribuciones}"
+         th:if="${d.estado == 'FINALIZADA'}"
+         class="card border-success shadow-sm mb-3">
+
+        <div class="card-body">
+
+            <h5>
+                Sector:
+                <span th:text="${d.sector}"></span>
+            </h5>
+
+            <p>
+                Inicio:
+                <span th:text="${d.horaInicio}"></span>
+            </p>
+
+            <p>
+                Fin:
+                <span th:text="${d.horaFin}"></span>
+            </p>
+
+            <form th:action="@{/distribucion/eliminar/{id}(id=${d.id})}"
+                  method="post">
+
+                <button class="btn btn-danger btn-sm">
+
+                    Eliminar
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
