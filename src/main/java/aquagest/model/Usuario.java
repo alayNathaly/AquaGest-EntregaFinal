@@ -35,6 +35,15 @@ public class Usuario {
     @Column(name = "rol")
     private String rol;
 
+    @Column(name = "sector")
+    private String sector;
+
+    @Column(name = "numero_casa")
+    private String numeroCasa;
+
+    @Column(name = "tipo_residencia")
+    private String tipoResidencia;
+
     // Constructor vacío requerido por JPA
     public Usuario() {
     }
@@ -85,6 +94,30 @@ public class Usuario {
 
     public void setRol(String rol) {
         this.rol = rol;
+    }
+
+    public String getSector() {
+        return sector;
+    }
+
+    public void setSector(String sector) {
+        this.sector = sector;
+    }
+
+    public String getNumeroCasa() {
+        return numeroCasa;
+    }
+
+    public void setNumeroCasa(String numeroCasa) {
+        this.numeroCasa = numeroCasa;
+    }
+
+    public String getTipoResidencia() {
+        return tipoResidencia;
+    }
+
+    public void setTipoResidencia(String tipoResidencia) {
+        this.tipoResidencia = tipoResidencia;
     }
 
 }

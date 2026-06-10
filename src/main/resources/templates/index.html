@@ -121,27 +121,25 @@
         <!-- CONTENIDO -->
         <div class="col-md-10 p-0">
 
-            <!-- TOPBAR -->
-            <div class="topbar d-flex justify-content-end align-items-center px-4 text-white">
+        <div class="topbar d-flex justify-content-end align-items-center px-4 text-white">
 
-                <span class="badge bg-success me-4">
-                    <i class="bi bi-wifi"></i>
-                    En línea
-                </span>
+              <span class="badge bg-success me-3">
+                  <i class="bi bi-wifi"></i>
+                   En línea
+              </span>
 
-                <div class="text-end">
+            <div class="text-end me-3">
+                <strong>Melvin Cali</strong><br>
+                <small>Presidente del Comité</small>
+            </div>
 
-                    <strong>
-                        Juan Pérez
-                    </strong>
+              <a href="/logout"
+                 class="btn btn-danger btn-sm">
 
-                    <br>
+                  <i class="bi bi-box-arrow-right"></i>
+                    Salir
 
-                    <small>
-                        Comité
-                    </small>
-
-                </div>
+              </a>
 
             </div>
 
@@ -300,6 +298,74 @@
 
                 </div>
 
+                <!-- SOLICITUDES PENDIENTES -->
+
+                <div class="card shadow-sm mt-4">
+
+                    <div class="card-header bg-warning">
+
+                        <h5 class="mb-0">
+                            Solicitudes Pendientes de Aprobación
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <table class="table table-striped">
+
+                            <thead>
+
+                            <tr>
+
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Acción</th>
+
+                            </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            <tr th:each="u : ${usuariosPendientes}">
+
+                                <td th:text="${u.nombre}"></td>
+
+                                <td th:text="${u.telefono}"></td>
+
+                                <td>
+
+                                    <form th:action="@{/aprobar/{id}(id=${u.id})}"
+                                          method="post">
+
+                                        <button class="btn btn-success btn-sm">
+
+                                            Aprobar
+
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- PRUEBA -->
+
+                <h3 style="color:red">
+                    Total pendientes:
+                    <span th:text="${usuariosPendientes.size()}"></span>
+                </h3>
+
                 <!-- OPCIONES -->
                 <div class="row mt-4">
 
@@ -388,114 +454,7 @@
     </div>
 
 </div>
-<!-- SOLICITUDES PENDIENTES -->
 
-<div class="card shadow-sm mt-4">
-
-    <div class="card-body">
-
-        <h4>Solicitudes Pendientes</h4>
-
-        <table class="table">
-
-            <thead>
-            <tr>
-                <th>Nombre</th>
-                <th>Teléfono</th>
-                <th>Acción</th>
-            </tr>
-            </thead>
-
-            <tbody>
-
-            <tr th:each="u : ${usuariosPendientes}">
-
-                <td th:text="${u.nombre}"></td>
-
-                <td th:text="${u.telefono}"></td>
-
-                <td>
-
-                    <form th:action="@{/aprobar/{id}(id=${u.id})}"
-                          method="post">
-
-                        <button class="btn btn-success btn-sm">
-                            Aprobar
-                        </button>
-
-                    </form>
-
-                </td>
-
-            </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
-<!-- SOLICITUDES PENDIENTES -->
-
-<div class="card shadow-sm mt-4">
-
-    <div class="card-header bg-warning">
-
-        <h5 class="mb-0">
-            Solicitudes Pendientes de Aprobación
-        </h5>
-
-    </div>
-
-    <div class="card-body">
-
-        <table class="table table-striped">
-
-            <thead>
-
-            <tr>
-
-                <th>Nombre</th>
-                <th>Teléfono</th>
-                <th>Acción</th>
-
-            </tr>
-
-            </thead>
-
-            <tbody>
-
-            <tr th:each="u : ${usuariosPendientes}">
-
-                <td th:text="${u.nombre}"></td>
-
-                <td th:text="${u.telefono}"></td>
-
-                <td>
-
-                    <form th:action="@{/aprobar/{id}(id=${u.id})}"
-                          method="post">
-
-                        <button class="btn btn-success btn-sm">
-
-                            Aprobar
-
-                        </button>
-
-                    </form>
-
-                </td>
-
-            </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
-</body>
+    </body>
 
 </html>

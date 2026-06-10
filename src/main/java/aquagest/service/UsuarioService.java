@@ -37,7 +37,7 @@ public class UsuarioService {
 
         return usuarioRepository.findAll()
                 .stream()
-                .filter(u -> "PENDIENTE".equals(u.getRol()))
+                .filter(u -> "PENDIENTE".equalsIgnoreCase(u.getRol()))
                 .toList();
 
     }
